@@ -32,15 +32,15 @@ UTF-8, una fila por documento. Los campos ausentes se guardan vacíos (nulo), si
 | Campo | Tipo | Nullable | Selector CSS/XPath validado (M3) | Regla de normalización |
 | :--- | :--- | :--- | :--- | :--- |
 | `doc_id` | string | No | Asignado por código desde `urls.csv` | Sin cambios |
-| `book_id` | string | Sí | [ej. `//th[text()='UPC']/following-sibling::td`] | Conservar como cadena |
+| `book_id` | string | Sí | `//table[contains(@class,'table-striped')]//th[normalize-space()='UPC']/following-sibling::td` | Conservar como cadena (sin recortar ceros) |
 | `title` | string | Sí | [Tu selector] | Strip de espacios |
 | `category` | string | Sí | [Tu selector] | Strip de espacios |
 | `description` | string | Sí | [Tu selector] | Sin HTML residual; vacío si no existe |
-| `price` | decimal | Sí | [ej. `//th[text()='Price (incl. tax)']/following-sibling::td`] | Solo número ≥ 0, sin símbolo |
-| `currency` | string (ISO) | Sí | Derivado del símbolo de `price` | `GBP` para `£` |
+| `price` | decimal | Sí | `//table[contains(@class,'table-striped')]//th[normalize-space()='Price (incl. tax)']/following-sibling::td` | Quitar `£` y espacios; decimal `>= 0` |
+| `currency` | string (ISO) | Sí | Derivado del símbolo de `price` (`£` → `GBP`) | Código ISO en mayúsculas; nulo si no hay símbolo |
 | `rating` | int (1–5) | Sí | [Tu selector] | Mapear clase en texto a entero |
-| `available_stock` | int | Sí | [ej. `//th[text()='Availability']/following-sibling::td`] | Extraer entero ≥ 0 |
-| `number_of_reviews` | int | Sí | [ej. `//th[text()='Number of reviews']/following-sibling::td`] | Entero ≥ 0 |
+| `available_stock` | int | Sí | `//table[contains(@class,'table-striped')]//th[normalize-space()='Availability']/following-sibling::td` | Extraer entero `N` de `In stock (N available)`; nulo si no consta |
+| `number_of_reviews` | int | Sí | `//table[contains(@class,'table-striped')]//th[normalize-space()='Number of reviews']/following-sibling::td` | Entero `>= 0`; distinguir `0` de ausente |
 | `image_url` | string | Sí | [Tu selector] | Resolver a URL absoluta |
 | `source_url` | string | No | Asignado por código desde `urls.csv` | Sin cambios |
 | `scraped_at` | string (ISO 8601 UTC) | No | Asignado por código al procesar | UTC |
@@ -56,3 +56,4 @@ UTF-8, una fila por documento. Los campos ausentes se guardan vacíos (nulo), si
 * **`queries.csv`:** `query_id`, `query_text`, `information_need`.
 * **`qrels_50.csv`:** `query_id`, `doc_id`, `relevance` (`0` = no relevante, `1` = parcial, `2` = muy relevante).
 * **Rankings (M7):** `query_id`, `doc_id`, `rank`, `score`, `corpus`, `model`.
+```[cite: 27]
