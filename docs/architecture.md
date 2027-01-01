@@ -56,7 +56,9 @@ Dependencias principales: `M1 → M2 → M3/M4 → M5/M6 → M7 → M8`.
 </li>
 ```
 
-- **Paginación:** El enlace a la siguiente página se encuentra dentro de una etiqueta <li>, que contiene un elemento <a> cuyo atributo href es una ruta relativa (en el caso de `index.html`, catalogue/page-2.html desde index.html, y page-3.html desde catalogue/page-2.html). Tal como se ve en el extracto de codigo a continuación:
+Adicionalmente, se comparó el HTML recibido por HTTP con el DOM inspeccionado y se confirmó que no se requiere ejecutar JavaScript.
+
+- **Paginación:** El enlace a la siguiente página se encuentra dentro de una etiqueta `<li>`, que contiene un elemento `<a>` cuyo atributo href es una ruta relativa (en el caso de `index.html`, catalogue/page-2.html desde index.html, y page-3.html desde catalogue/page-2.html). Tal como se ve en el extracto de codigo a continuación:
 
 ```html
 <li class="next">
@@ -121,21 +123,28 @@ Para obtener URLs absolutas válidas en M1 y M3, se debe usar urllib.parse.urljo
 
 ## 4. Evidencias de inspección
 
-Se inspeccionaron 5 fichas de distintas categorías (respaldadas en `f12.pdf` con capturas de *Elements*, `table.table-striped`, `star-rating` y `#product_gallery`):
-- **New Adult:** *Without Borders (Wanderlove #1)* — `https://books.toscrape.com/catalogue/without-borders-wanderlove-1_956/index.html` (UPC: `acddfeab2a407640`, rating: `2` / `star-rating Two`, `£45.07`, stock: `16`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/de/26/de269ee688d4dc51846567f3942600ce.jpg`)
-- **Science:** *The Elegant Universe: Superstrings, Hidden Dimensions, and the Quest for the Ultimate Theory* — `https://books.toscrape.com/catalogue/the-elegant-universe-superstrings-hidden-dimensions-and-the-quest-for-the-ultimate-theory_245/index.html` *(verificar slug numérico exacto en navegador)* (UPC: `c6bf14cb901c63ac`, rating: `4` / `star-rating Four`, `£13.03`, stock: `3`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/5e/db/5edba3f8d50df6306bc5aa3f2516bd0c.jpg`)
-- **Horror:** *Misery* — `https://books.toscrape.com/catalogue/misery_332/index.html` (UPC: `81d4191030b9704b`, rating: `2` / `star-rating Two`, `£34.79`, stock: `4`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/cc/fb/ccfb8bb0f63377a67fb0a39d513f6cab.jpg`)
-- **Music:** *No One Here Gets Out Alive* — `https://books.toscrape.com/catalogue/no-one-here-gets-out-alive_336/index.html` (UPC: `3a95f5a2df4ff921`, rating: `5` / `star-rating Five`, `£20.02`, stock: `4`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/8e/9b/8e9be254974e64a8a3d365a1571e3ec2.jpg`)
-- **Psychology:** *It Didn't Start with You: How Inherited Family Trauma Shapes Who We Are and How to End the Cycle* — `https://books.toscrape.com/catalogue/it-didnt-start-with-you-how-inherited-family-trauma-shapes-who-we-are-and-how-to-end-the-cycle_593/index.html` *(verificar slug numérico exacto en navegador)* (UPC: `ce8666d9b42fc9a0`, rating: `3` / `star-rating Three`, `£56.27`, stock: `11`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/d3/26/d326484793116ccc786957d31e4fe912.jpg`)
+Se inspeccionaron 5 fichas de distintas categorías (respaldadas en `f12.pdf` con capturas de _Elements_, `table.table-striped`, `star-rating` y `#product_gallery`):
+
+- **New Adult:** _Without Borders (Wanderlove #1)_ — `https://books.toscrape.com/catalogue/without-borders-wanderlove-1_956/index.html` (UPC: `acddfeab2a407640`, rating: `2` / `star-rating Two`, `£45.07`, stock: `16`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/de/26/de269ee688d4dc51846567f3942600ce.jpg`)
+- **Science:** _The Elegant Universe: Superstrings, Hidden Dimensions, and the Quest for the Ultimate Theory_ — `https://books.toscrape.com/catalogue/the-elegant-universe-superstrings-hidden-dimensions-and-the-quest-for-the-ultimate-theory_245/index.html` (UPC: `c6bf14cb901c63ac`, rating: `4` / `star-rating Four`, `£13.03`, stock: `3`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/5e/db/5edba3f8d50df6306bc5aa3f2516bd0c.jpg`)
+- **Horror:** _Misery_ — `https://books.toscrape.com/catalogue/misery_332/index.html` (UPC: `81d4191030b9704b`, rating: `2` / `star-rating Two`, `£34.79`, stock: `4`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/cc/fb/ccfb8bb0f63377a67fb0a39d513f6cab.jpg`)
+- **Music:** _No One Here Gets Out Alive_ — `https://books.toscrape.com/catalogue/no-one-here-gets-out-alive_336/index.html` (UPC: `3a95f5a2df4ff921`, rating: `5` / `star-rating Five`, `£20.02`, stock: `4`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/8e/9b/8e9be254974e64a8a3d365a1571e3ec2.jpg`)
+- **Psychology:** _It Didn't Start with You: How Inherited Family Trauma Shapes Who We Are and How to End the Cycle_ — `https://books.toscrape.com/catalogue/it-didnt-start-with-you-how-inherited-family-trauma-shapes-who-we-are-and-how-to-end-the-cycle_593/index.html` (UPC: `ce8666d9b42fc9a0`, rating: `3` / `star-rating Three`, `£56.27`, stock: `11`, reseñas: `0`, portada: `https://books.toscrape.com/media/cache/d3/26/d326484793116ccc786957d31e4fe912.jpg`)
 
 ```html
 <!-- Tarjeta del catálogo -->
 <article class="product_pod">
   <div class="image_container">
-    <a href="catalogue/without-borders-wanderlove-1_956/index.html"><img src="media/cache/..." class="thumbnail"></a>
+    <a href="catalogue/without-borders-wanderlove-1_956/index.html"
+      ><img src="media/cache/..." class="thumbnail"
+    /></a>
   </div>
   <p class="star-rating Two"></p>
-  <h3><a href="..." title="Without Borders (Wanderlove #1)">Without Borders (Wanderlove ...</a></h3>
+  <h3>
+    <a href="..." title="Without Borders (Wanderlove #1)"
+      >Without Borders (Wanderlove ...</a
+    >
+  </h3>
   <div class="product_price">
     <p class="price_color">£45.07</p>
     <p class="instock availability"><i class="icon-ok"></i> In stock</p>
@@ -148,17 +157,31 @@ Se inspeccionaron 5 fichas de distintas categorías (respaldadas en `f12.pdf` co
 <!-- Tabla Product Information -->
 <table class="table table-striped">
   <tbody>
-    <tr><th>UPC</th><td>acddfeab2a407640</td></tr>
-    <tr><th>Product Type</th><td>Books</td></tr>
-    <tr><th>Price (incl. tax)</th><td>£45.07</td></tr>
-    <tr><th>Availability</th><td>In stock (16 available)</td></tr>
-    <tr><th>Number of reviews</th><td>0</td></tr>
+    <tr>
+      <th>UPC</th>
+      <td>acddfeab2a407640</td>
+    </tr>
+    <tr>
+      <th>Product Type</th>
+      <td>Books</td>
+    </tr>
+    <tr>
+      <th>Price (incl. tax)</th>
+      <td>£45.07</td>
+    </tr>
+    <tr>
+      <th>Availability</th>
+      <td>In stock (16 available)</td>
+    </tr>
+    <tr>
+      <th>Number of reviews</th>
+      <td>0</td>
+    </tr>
   </tbody>
-</table>  
-
+</table>
 ```
 
 ## 5. Supuestos y riesgos de fallo
 
-* **Supuesto:** la tabla `table.table-striped` mantiene etiquetas `<th>` descriptivas (`UPC`, `Price (incl. tax)`, `Availability`, `Number of reviews`) y el bloque `p.star-rating` conserva la palabra del puntaje (`One`–`Five`) en su clase CSS.
-* **Fallo probable:** si se elimina `<div id="product_description">` en libros sin descripción, se cambia el nombre de una clase CSS (por ejemplo `product_main`) o se reordenan filas `<tr>` si el extractor usara índices fijos en lugar de buscar por el texto de `<th>`, el parseo falla o devuelve nulos; debe manejarse como ausente sin inventar valores.
+- **Supuesto:** la tabla `table.table-striped` mantiene etiquetas `<th>` descriptivas (`UPC`, `Price (incl. tax)`, `Availability`, `Number of reviews`) y el bloque `p.star-rating` conserva la palabra del puntaje (`One`–`Five`) en su clase CSS.
+- **Fallo probable:** si se elimina `<div id="product_description">` en libros sin descripción, se cambia el nombre de una clase CSS (por ejemplo `product_main`) o se reordenan filas `<tr>` si el extractor usara índices fijos en lugar de buscar por el texto de `<th>`, el parseo falla o devuelve nulos; debe manejarse como ausente sin inventar valores.
